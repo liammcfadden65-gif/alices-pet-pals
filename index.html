@@ -13,6 +13,7 @@
 <div class="contact" id="contact"><div class="section-kicker">Say hello</div><h2>Let's be pet pals! 💌</h2><p>Need a little help with your pets over the school holidays? Tell us about your pet using the form below. A parent will get back to you to discuss suitability, dates and care instructions. Enquiries are welcome now; bookings and payments are not yet being accepted.</p><form aria-label="Pet care enquiry" action="https://script.google.com/macros/s/AKfycbxE8jWil1IzUPoUMGwaEY8JBMCeyAsHTmwdD7xM-g5dy8094LE0CXay1I3wSH29vPoq/exec" method="POST" style="max-width:530px;margin:22px auto;text-align:left;display:grid;gap:12px">
 <label>Your name<br><input type="text" name="name" autocomplete="name" required maxlength="100" placeholder="Your name" style="width:100%;padding:12px;border:1px solid #cbd7ce;border-radius:12px;font:inherit"></label>
 <label>Your email<br><input type="email" name="email" autocomplete="email" required maxlength="160" placeholder="you@example.com" style="width:100%;padding:12px;border:1px solid #cbd7ce;border-radius:12px;font:inherit"></label>
+<label>Best mobile number for Amanda to call<br><input type="tel" name="mobile" autocomplete="tel" required maxlength="25" pattern="\+?(?:[\s\(\)\-]*[0-9]){8,15}[\s\)]*" placeholder="e.g. 0412 345 678" style="width:100%;padding:12px;border:1px solid #cbd7ce;border-radius:12px;font:inherit"></label>
 <label>What would you like to ask about?<br><select name="service" required style="width:100%;padding:12px;border:1px solid #cbd7ce;border-radius:12px;font:inherit;background:white"><option value="">Choose a service</option><option value="Feed &amp; refresh">Feeding &amp; fresh water</option><option value="Little dog walk">15-minute small dog walk</option><option value="Happy paws walk">30-minute small dog walk</option><option value="Care &amp; playtime">Pet care &amp; playtime</option><option>General question</option></select></label>
 <label>Pet name<br><input name="pet" maxlength="80" style="width:100%;padding:12px;border:1px solid #cbd7ce;border-radius:12px;font:inherit"></label>
 <label>Pet type<br><select name="petType" style="width:100%;padding:12px;border:1px solid #cbd7ce;border-radius:12px;font:inherit;background:white"><option value="">Choose a pet type</option><option>Dog</option><option>Cat</option><option>Rabbit</option><option>Guinea pig</option><option>Fish</option><option>Chicken</option><option>Other</option></select></label>
@@ -30,6 +31,11 @@ function updatePetRequirements() {
   pet.required = needsPet;
   petType.required = needsPet;
 }
+
+enquiryForm.addEventListener('formdata', ({ formData }) => {
+  const mobile = formData.get('mobile').trim();
+  formData.set('message', 'Callback mobile: ' + mobile + '\n' + formData.get('message'));
+});
 
 service.addEventListener('change', updatePetRequirements);
 updatePetRequirements();
