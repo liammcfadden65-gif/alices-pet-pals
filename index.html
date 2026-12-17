@@ -24,7 +24,23 @@
 <label style="font-size:.85rem"><input type="checkbox" required name="acknowledgement" value="Enquiry only"> I understand this is an enquiry only, not a confirmed booking.</label>
 <button type="submit" style="padding:14px;border:0;border-radius:20px;background:#256b59;color:#fff;font-weight:800;cursor:pointer">💌 Send enquiry</button></form>
 <p style="margin:16px auto"><strong>Prefer a quick chat?</strong> Call my mum, Amanda, on <a href="tel:+61413832539" style="color:#256b59;font-weight:700;text-decoration:underline;white-space:nowrap">0413 832 539</a> to ask a question or arrange a first visit.</p>
-<p class="small">We use your details to respond to your enquiry and arrange pet care. An adult oversees enquiries. Please do not send home addresses or access instructions. No bookings or payments are being taken yet.</p></div><aside class="family-guide" id="for-parents" aria-label="Free guide for parents"><p>Inspired by Alice’s Pet Pals? This free interactive guide helps you and your teen choose a service, set a price and plan a first booking.</p><a href="./for-parents.html">Plan your teen’s first business</a></aside></main><footer><p>Made with 💚 in Portarlington, Victoria · Alice's Pet Pals · School holiday enquiries welcome</p></footer><script>
+<p class="small">We use your details to respond to your enquiry and arrange pet care. An adult oversees enquiries. Please do not send home addresses or access instructions. No bookings or payments are being taken yet.</p></div><section class="contact" id="recommendations" aria-labelledby="reviews-title">
+<h2 id="reviews-title">What neighbours say</h2>
+<p>Has Alice helped care for your pet? Amanda would love to hear how it went, including anything we could do better.</p>
+<details><summary style="cursor:pointer;color:#256b59;font-weight:700">Leave a recommendation</summary>
+<form id="review-draft" style="max-width:530px;margin:16px auto;text-align:left;display:grid;gap:12px">
+<label>What did Alice help with, and how was it for you?<br><textarea id="review-words" required maxlength="1200" rows="4" style="width:100%;font:inherit" aria-describedby="review-privacy"></textarea></label>
+<p id="review-privacy" class="small">Please leave out addresses, access details and dates when someone is away.</p>
+<label>May Amanda ask about sharing your words on this website?<br><select id="review-choice" style="width:100%;font:inherit">
+<option>Keep my feedback private</option><option>Ask me first — use “A local pet owner”</option><option>Ask me first — use my first name only</option></select></label>
+<p class="small">Your feedback goes to Amanda privately. She’ll check the exact words and name with you before anything appears here.</p>
+<button type="submit" style="padding:12px;border:0;border-radius:20px;background:#256b59;color:white;font-weight:700;cursor:pointer">Prepare my private text</button>
+</form>
+<div id="review-preview" hidden><p>Your draft is ready. Open it in Messages, check it and press Send.</p>
+<textarea readonly id="review-copy" aria-label="Private message to copy" rows="5" style="width:100%;max-width:530px;font:inherit"></textarea>
+<p><a id="review-sms" href="sms:+61413832539">Open text to Amanda</a></p></div>
+<p class="small">You can also text your feedback directly to Amanda on <a href="sms:+61413832539">0413 832 539</a>.</p>
+</details></section><aside class="family-guide" id="for-parents" aria-label="Free guide for parents"><p>Inspired by Alice’s Pet Pals? This free interactive guide helps you and your teen choose a service, set a price and plan a first booking.</p><a href="./for-parents.html">Plan your teen’s first business</a></aside></main><footer><p>Made with 💚 in Portarlington, Victoria · Alice's Pet Pals · School holiday enquiries welcome</p></footer><script>
 const enquiryForm = document.querySelector('form[aria-label="Pet care enquiry"]');
 const { service, pet, petType, requestId } = enquiryForm.elements;
 
@@ -44,4 +60,17 @@ updatePetRequirements();
 enquiryForm.addEventListener('submit', () => {
   if (!requestId.value) requestId.value = crypto.randomUUID();
 });
+
+const reviewDraft = document.getElementById('review-draft');
+reviewDraft.addEventListener('submit', event => {
+  event.preventDefault();
+  const words = document.getElementById('review-words').value.trim();
+  if (!words) { document.getElementById('review-words').focus(); return; }
+  const message = ['Pet Pals feedback', words, document.getElementById('review-choice').value].join('\n\n');
+  document.getElementById('review-copy').value = message;
+  document.getElementById('review-sms').href = 'sms:+61413832539?body=' + encodeURIComponent(message);
+  document.getElementById('review-preview').hidden = false;
+  document.getElementById('review-sms').focus();
+});
+reviewDraft.addEventListener('input', () => { document.getElementById('review-preview').hidden = true; });
 </script></body></html>
